@@ -2,8 +2,8 @@ vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
 vim.g.have_nerd_font = false
-vim.opt.tabstop = 2 -- Number of spaces that a <Tab> in the file counts for
-vim.opt.shiftwidth = 2 -- Number of spaces to use for each step of (auto)indent
+vim.opt.tabstop = 2     -- Number of spaces that a <Tab> in the file counts for
+vim.opt.shiftwidth = 2  -- Number of spaces to use for each step of (auto)indent
 vim.opt.softtabstop = 2 -- Number of spaces that a <Tab> counts for while performing editing operations
 
 vim.opt.expandtab = true
@@ -55,7 +55,7 @@ require('lazy').setup({
   },
 })
 
-vim.cmd [[colorscheme tokyonight]]
+vim.cmd [[colorscheme vague]]
 
 -- local nvim_bg = '#E1E2E7'
 --
