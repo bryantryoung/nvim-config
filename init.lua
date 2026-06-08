@@ -55,6 +55,14 @@ require('lazy').setup({
   },
 })
 
+vim.lsp.config('racket_langserver', {
+  cmd = { 'racket', '-l', 'racket-langserver' },
+  filetypes = { 'racket' },
+  root_markers = { 'info.rkt', '.git' },
+})
+
+vim.lsp.enable 'racket_langserver'
+
 vim.cmd [[colorscheme vague]]
 
 -- local nvim_bg = '#E1E2E7'

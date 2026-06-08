@@ -20,10 +20,12 @@ map('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 
 map('n', '<leader>tn', function()
   vim.cmd.tabnew()
-  require('telescope.builtin').find_files { cwd = vim.fn.getcwd() }
+  require('snacks').picker.files()
 end, { desc = 'New tab + find files at root' })
 
 map('n', '<leader>tx', '<cmd>tabclose<cr>', { desc = 'Close current tab' })
+
+map('n', '<leader>ts', '<cmd>vsplit<cr>', { desc = 'Vertical split' })
 
 -- Search Dash docs
 map('n', '<leader>k', function()
