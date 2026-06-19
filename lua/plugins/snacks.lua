@@ -5,11 +5,9 @@ return {
   opts = {
     explorer = { enabled = true },
     picker = { enabled = true },
-    lazygit = { enabled = true },
     image = { enabled = true },
   },
   keys = {
-    -- Top Pickers & Explorer
     {
       '<leader><space>',
       function()

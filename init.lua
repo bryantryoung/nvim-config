@@ -2,9 +2,11 @@ vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
 vim.g.have_nerd_font = false
-vim.opt.tabstop = 2     -- Number of spaces that a <Tab> in the file counts for
-vim.opt.shiftwidth = 2  -- Number of spaces to use for each step of (auto)indent
+vim.opt.tabstop = 2 -- Number of spaces that a <Tab> in the file counts for
+vim.opt.shiftwidth = 2 -- Number of spaces to use for each step of (auto)indent
 vim.opt.softtabstop = 2 -- Number of spaces that a <Tab> counts for while performing editing operations
+
+-- vim.opt.autochdir = true
 
 vim.opt.expandtab = true
 vim.diagnostic.config {
@@ -31,9 +33,6 @@ vim.opt.rtp:prepend(lazypath)
 
 require('lazy').setup({
   'tpope/vim-sleuth',
-  -- require 'kickstart.plugins.indent_line',
-  require 'kickstart.plugins.autopairs',
-  require 'kickstart.plugins.gitsigns',
   { import = 'plugins' },
 }, {
   ui = {
@@ -62,32 +61,11 @@ vim.lsp.config('racket_langserver', {
 })
 
 vim.lsp.enable 'racket_langserver'
+if vim.g.neovide then
+  vim.keymap.set({ 'n', 'v' }, '<C-+>', ':lua vim.g.neovide_scale_factor = vim.g.neovide_scale_factor + 0.1<CR>')
+  vim.keymap.set({ 'n', 'v' }, '<C-->', ':lua vim.g.neovide_scale_factor = vim.g.neovide_scale_factor - 0.1<CR>')
+  vim.keymap.set({ 'n', 'v' }, '<C-0>', ':lua vim.g.neovide_scale_factor = 1<CR>')
+end
 
-vim.cmd [[colorscheme vague]]
-
--- local nvim_bg = '#E1E2E7'
---
--- local function set_term_bg()
---   io.write(string.format('\027]11;%s\007', nvim_bg))
---   io.flush()
--- end
---
--- local function reset_term_bg()
---   io.write '\027]111\007'
---   io.flush()
--- end
---
--- local grp = vim.api.nvim_create_augroup('TermBgSync', { clear = true })
---
--- vim.api.nvim_create_autocmd('VimEnter', {
---   group = grp,
---   callback = function()
---     vim.defer_fn(set_term_bg, 100)
---   end,
--- })
---
--- vim.api.nvim_create_autocmd('VimLeave', { group = grp, callback = reset_term_bg })
--- vim.api.nvim_create_autocmd('VimSuspend', { group = grp, callback = reset_term_bg })
--- vim.api.nvim_create_autocmd('VimResume', { group = grp, callback = set_term_bg })
--- The line beneath this is called `modeline`. See `:help modeline`
--- vim: ts=2 sts=2 sw=2 et
+vim.g.nord_disable_background = true
+vim.cmd [[colorscheme tokyonight-night]]

@@ -38,15 +38,3 @@ end)
 map('n', '<leader>ni', '<cmd>Neorg index<CR>', { desc = 'Neorg index' })
 map('n', '<leader>nw', '<cmd>Neorg workspace notes<CR>', { desc = 'Neorg workspace' })
 map('n', '<leader>nr', '<cmd>Neorg return<CR>', { desc = 'Neorg return' })
-
--- Open Oil at project root
-map('n', '<leader>er', function()
-  local root = vim.fn.getcwd() -- project root (cwd)
-  require('oil').open(root)
-end, { desc = 'Oil: open at project root' })
-
--- Open Oil at current file directory
-map('n', '<leader>ef', function()
-  local dir = vim.fn.expand '%:p:h'
-  require('oil').open(dir)
-end, { desc = 'Oil: open at file dir' })
