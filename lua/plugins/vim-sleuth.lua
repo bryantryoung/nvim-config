@@ -1,0 +1,1 @@
+-- vim-sleuth auto-detects indent settings on load, no setup needed

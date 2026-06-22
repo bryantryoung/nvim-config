@@ -1,429 +1,165 @@
-return {
-  'folke/snacks.nvim',
-  priority = 1000,
-  lazy = false,
-  opts = {
-    explorer = { enabled = true },
-    picker = { enabled = true },
-    image = { enabled = true },
-  },
-  keys = {
-    {
-      '<leader><space>',
-      function()
-        Snacks.picker.smart()
-      end,
-      desc = 'Smart Find Files',
-    },
-    {
-      '<leader>,',
-      function()
-        Snacks.picker.buffers()
-      end,
-      desc = 'Buffers',
-    },
-    {
-      '<leader>/',
-      function()
-        Snacks.picker.grep()
-      end,
-      desc = 'Grep',
-    },
-    {
-      '<leader>:',
-      function()
-        Snacks.picker.command_history()
-      end,
-      desc = 'Command History',
-    },
-    {
-      '<leader>n',
-      function()
-        Snacks.picker.notifications()
-      end,
-      desc = 'Notification History',
-    },
-    {
-      '<leader>e',
-      function()
-        Snacks.explorer()
-      end,
-      desc = 'File Explorer',
-    },
-    -- find
-    {
-      '<leader>fb',
-      function()
-        Snacks.picker.buffers()
-      end,
-      desc = 'Buffers',
-    },
-    {
-      '<leader>fc',
-      function()
-        Snacks.picker.files { cwd = vim.fn.stdpath 'config' }
-      end,
-      desc = 'Find Config File',
-    },
-    {
-      '<leader>ff',
-      function()
-        Snacks.picker.files()
-      end,
-      desc = 'Find Files',
-    },
-    {
-      '<leader>fg',
-      function()
-        Snacks.picker.git_files()
-      end,
-      desc = 'Find Git Files',
-    },
-    {
-      '<leader>fp',
-      function()
-        Snacks.picker.projects()
-      end,
-      desc = 'Projects',
-    },
-    {
-      '<leader>fr',
-      function()
-        Snacks.picker.recent()
-      end,
-      desc = 'Recent',
-    },
-    -- git
-    {
-      '<leader>gb',
-      function()
-        Snacks.picker.git_branches()
-      end,
-      desc = 'Git Branches',
-    },
-    {
-      '<leader>gl',
-      function()
-        Snacks.picker.git_log()
-      end,
-      desc = 'Git Log',
-    },
-    {
-      '<leader>gL',
-      function()
-        Snacks.picker.git_log_line()
-      end,
-      desc = 'Git Log Line',
-    },
-    {
-      '<leader>gs',
-      function()
-        Snacks.picker.git_status()
-      end,
-      desc = 'Git Status',
-    },
-    {
-      '<leader>gS',
-      function()
-        Snacks.picker.git_stash()
-      end,
-      desc = 'Git Stash',
-    },
-    {
-      '<leader>gd',
-      function()
-        Snacks.picker.git_diff()
-      end,
-      desc = 'Git Diff (Hunks)',
-    },
-    {
-      '<leader>gf',
-      function()
-        Snacks.picker.git_log_file()
-      end,
-      desc = 'Git Log File',
-    },
-    -- gh
-    {
-      '<leader>gi',
-      function()
-        Snacks.picker.gh_issue()
-      end,
-      desc = 'GitHub Issues (open)',
-    },
-    {
-      '<leader>gI',
-      function()
-        Snacks.picker.gh_issue { state = 'all' }
-      end,
-      desc = 'GitHub Issues (all)',
-    },
-    {
-      '<leader>gp',
-      function()
-        Snacks.picker.gh_pr()
-      end,
-      desc = 'GitHub Pull Requests (open)',
-    },
-    {
-      '<leader>gP',
-      function()
-        Snacks.picker.gh_pr { state = 'all' }
-      end,
-      desc = 'GitHub Pull Requests (all)',
-    },
-    -- Grep
-    {
-      '<leader>sb',
-      function()
-        Snacks.picker.lines()
-      end,
-      desc = 'Buffer Lines',
-    },
-    {
-      '<leader>sB',
-      function()
-        Snacks.picker.grep_buffers()
-      end,
-      desc = 'Grep Open Buffers',
-    },
-    {
-      '<leader>sg',
-      function()
-        Snacks.picker.grep()
-      end,
-      desc = 'Grep',
-    },
-    {
-      '<leader>sw',
-      function()
-        Snacks.picker.grep_word()
-      end,
-      desc = 'Visual selection or word',
-      mode = { 'n', 'x' },
-    },
-    -- search
-    {
-      '<leader>s"',
-      function()
-        Snacks.picker.registers()
-      end,
-      desc = 'Registers',
-    },
-    {
-      '<leader>s/',
-      function()
-        Snacks.picker.search_history()
-      end,
-      desc = 'Search History',
-    },
-    {
-      '<leader>sa',
-      function()
-        Snacks.picker.autocmds()
-      end,
-      desc = 'Autocmds',
-    },
-    {
-      '<leader>sb',
-      function()
-        Snacks.picker.lines()
-      end,
-      desc = 'Buffer Lines',
-    },
-    {
-      '<leader>sc',
-      function()
-        Snacks.picker.command_history()
-      end,
-      desc = 'Command History',
-    },
-    {
-      '<leader>sC',
-      function()
-        Snacks.picker.commands()
-      end,
-      desc = 'Commands',
-    },
-    {
-      '<leader>sd',
-      function()
-        Snacks.picker.diagnostics()
-      end,
-      desc = 'Diagnostics',
-    },
-    {
-      '<leader>sD',
-      function()
-        Snacks.picker.diagnostics_buffer()
-      end,
-      desc = 'Buffer Diagnostics',
-    },
-    {
-      '<leader>sh',
-      function()
-        Snacks.picker.help()
-      end,
-      desc = 'Help Pages',
-    },
-    {
-      '<leader>sH',
-      function()
-        Snacks.picker.highlights()
-      end,
-      desc = 'Highlights',
-    },
-    {
-      '<leader>si',
-      function()
-        Snacks.picker.icons()
-      end,
-      desc = 'Icons',
-    },
-    {
-      '<leader>sj',
-      function()
-        Snacks.picker.jumps()
-      end,
-      desc = 'Jumps',
-    },
-    {
-      '<leader>sk',
-      function()
-        Snacks.picker.keymaps()
-      end,
-      desc = 'Keymaps',
-    },
-    {
-      '<leader>sl',
-      function()
-        Snacks.picker.loclist()
-      end,
-      desc = 'Location List',
-    },
-    {
-      '<leader>sm',
-      function()
-        Snacks.picker.marks()
-      end,
-      desc = 'Marks',
-    },
-    {
-      '<leader>sM',
-      function()
-        Snacks.picker.man()
-      end,
-      desc = 'Man Pages',
-    },
-    {
-      '<leader>sp',
-      function()
-        Snacks.picker.lazy()
-      end,
-      desc = 'Search for Plugin Spec',
-    },
-    {
-      '<leader>sq',
-      function()
-        Snacks.picker.qflist()
-      end,
-      desc = 'Quickfix List',
-    },
-    {
-      '<leader>sR',
-      function()
-        Snacks.picker.resume()
-      end,
-      desc = 'Resume',
-    },
-    {
-      '<leader>su',
-      function()
-        Snacks.picker.undo()
-      end,
-      desc = 'Undo History',
-    },
-    {
-      '<leader>uC',
-      function()
-        Snacks.picker.colorschemes()
-      end,
-      desc = 'Colorschemes',
-    },
-    -- LSP
-    {
-      'gd',
-      function()
-        Snacks.picker.lsp_definitions()
-      end,
-      desc = 'Goto Definition',
-    },
-    {
-      'gD',
-      function()
-        Snacks.picker.lsp_declarations()
-      end,
-      desc = 'Goto Declaration',
-    },
-    {
-      'gr',
-      function()
-        Snacks.picker.lsp_references()
-      end,
-      nowait = true,
-      desc = 'References',
-    },
-    {
-      'gI',
-      function()
-        Snacks.picker.lsp_implementations()
-      end,
-      desc = 'Goto Implementation',
-    },
-    {
-      'gy',
-      function()
-        Snacks.picker.lsp_type_definitions()
-      end,
-      desc = 'Goto T[y]pe Definition',
-    },
-    {
-      'gai',
-      function()
-        Snacks.picker.lsp_incoming_calls()
-      end,
-      desc = 'C[a]lls Incoming',
-    },
-    {
-      'gao',
-      function()
-        Snacks.picker.lsp_outgoing_calls()
-      end,
-      desc = 'C[a]lls Outgoing',
-    },
-    {
-      '<leader>ss',
-      function()
-        Snacks.picker.lsp_symbols()
-      end,
-      desc = 'LSP Symbols',
-    },
-    {
-      '<leader>sS',
-      function()
-        Snacks.picker.lsp_workspace_symbols()
-      end,
-      desc = 'LSP Workspace Symbols',
-    },
-    {
-      '<leader>fn',
-      function()
-        Snacks.picker.grep {
-          prompt_title = 'node_modules only',
-          search_dirs = { 'node_modules' },
-          file_ignore_patterns = {},
-        }
-      end,
-    },
-  },
+require('snacks').setup {
+  -- explorer = { enabled = true },
+  picker = { enabled = true },
+  image = { enabled = true },
 }
+
+local picker = require 'snacks.picker'
+
+vim.keymap.set({ 'n', 'x' }, '<leader><space>', function()
+  picker.smart()
+end, { desc = 'Find files (smart)' })
+vim.keymap.set('n', '<leader>ff', function()
+  picker.files()
+end, { desc = 'Find files' })
+vim.keymap.set('n', '<leader>fg', function()
+  picker.git_files()
+end, { desc = 'Find git files' })
+vim.keymap.set('n', '<leader>fr', function()
+  picker.recent()
+end, { desc = 'Find recent files' })
+vim.keymap.set('n', '<leader>fc', function()
+  picker.files { cwd = vim.fn.stdpath 'config' }
+end, { desc = 'Find config files' })
+vim.keymap.set('n', '<leader>fp', function()
+  picker.projects()
+end, { desc = 'Find projects' })
+vim.keymap.set({ 'n', 'x' }, '<leader>,', function()
+  picker.buffers()
+end, { desc = 'Find buffers' })
+vim.keymap.set({ 'n', 'x' }, '<leader>fb', function()
+  picker.buffers()
+end, { desc = 'Find buffers' })
+vim.keymap.set({ 'n', 'x' }, '<leader>/', function()
+  picker.grep()
+end, { desc = 'Grep' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sg', function()
+  picker.grep()
+end, { desc = 'Grep' })
+vim.keymap.set({ 'n', 'x' }, '<leader>:', function()
+  picker.command_history()
+end, { desc = 'Command history' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sc', function()
+  picker.command_history()
+end, { desc = 'Command history' })
+vim.keymap.set('n', '<leader>n', function()
+  picker.notifications()
+end, { desc = 'Notification history' })
+-- vim.keymap.set('n', '<leader>e', function() picker.explorer() end, { desc = 'Explorer' })
+vim.keymap.set('n', '<leader>gb', function()
+  picker.git_branches()
+end, { desc = 'Git branches' })
+vim.keymap.set('n', '<leader>gl', function()
+  picker.git_log()
+end, { desc = 'Git log' })
+vim.keymap.set('n', '<leader>gL', function()
+  picker.git_log_line()
+end, { desc = 'Git log (line)' })
+vim.keymap.set('n', '<leader>gs', function()
+  picker.git_status()
+end, { desc = 'Git status' })
+vim.keymap.set('n', '<leader>gS', function()
+  picker.git_stash()
+end, { desc = 'Git stash' })
+vim.keymap.set('n', '<leader>gd', function()
+  picker.git_diff()
+end, { desc = 'Git diff' })
+vim.keymap.set('n', '<leader>gf', function()
+  picker.git_log_file()
+end, { desc = 'Git log (file)' })
+vim.keymap.set('n', '<leader>gi', function()
+  picker.git_issues()
+end, { desc = 'Git issues' })
+vim.keymap.set('n', '<leader>gI', function()
+  picker.git_issue()
+end, { desc = 'Git issue (current)' })
+vim.keymap.set('n', '<leader>gp', function()
+  picker.git_prs()
+end, { desc = 'Git PRs' })
+vim.keymap.set('n', '<leader>gP', function()
+  picker.git_pr()
+end, { desc = 'Git PR (current)' })
+vim.keymap.set({ 'n', 'x' }, '<leader>s"', function()
+  picker.registers()
+end, { desc = 'Search registers' })
+vim.keymap.set({ 'n', 'x' }, '<leader>s/', function()
+  picker.search_history()
+end, { desc = 'Search history' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sa', function()
+  picker.autocmds()
+end, { desc = 'Search autocmds' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sb', function()
+  picker.lines()
+end, { desc = 'Search buffer lines' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sB', function()
+  picker.grep_buffers()
+end, { desc = 'Search open buffers' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sC', function()
+  picker.commands()
+end, { desc = 'Search commands' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sd', function()
+  picker.diagnostics()
+end, { desc = 'Search diagnostics' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sD', function()
+  picker.diagnostics_buffer()
+end, { desc = 'Search buffer diagnostics' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sh', function()
+  picker.help()
+end, { desc = 'Search help' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sH', function()
+  picker.highlights()
+end, { desc = 'Search highlights' })
+vim.keymap.set({ 'n', 'x' }, '<leader>si', function()
+  picker.icons()
+end, { desc = 'Search icons' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sj', function()
+  picker.jumps()
+end, { desc = 'Search jumps' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sk', function()
+  picker.keymaps()
+end, { desc = 'Search keymaps' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sl', function()
+  picker.loclist()
+end, { desc = 'Search location list' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sm', function()
+  picker.marks()
+end, { desc = 'Search marks' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sM', function()
+  picker.man()
+end, { desc = 'Search man pages' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sp', function()
+  picker.lazy()
+end, { desc = 'Search lazy plugins' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sq', function()
+  picker.quickfix()
+end, { desc = 'Search quickfix list' })
+vim.keymap.set({ 'n', 'x' }, '<leader>sR', function()
+  picker.resume()
+end, { desc = 'Resume last picker' })
+vim.keymap.set({ 'n', 'x' }, '<leader>su', function()
+  picker.undo()
+end, { desc = 'Search undo history' })
+vim.keymap.set({ 'n', 'x' }, '<leader>uC', function()
+  picker.colorschemes()
+end, { desc = 'Search colorschemes' })
+vim.keymap.set('n', 'gd', function()
+  picker.lsp_definitions()
+end, { desc = 'Goto definition' })
+vim.keymap.set('n', 'gD', function()
+  picker.lsp_declarations()
+end, { desc = 'Goto declaration' })
+vim.keymap.set('n', 'gr', function()
+  picker.lsp_references()
+end, { desc = 'Goto references' })
+vim.keymap.set('n', 'gI', function()
+  picker.lsp_implementations()
+end, { desc = 'Goto implementation' })
+vim.keymap.set('n', 'gy', function()
+  picker.lsp_type_definitions()
+end, { desc = 'Goto type definition' })
+vim.keymap.set('n', '<leader>ss', function()
+  picker.lsp_symbols()
+end, { desc = 'Search symbols' })
+vim.keymap.set('n', '<leader>sS', function()
+  picker.lsp_workspace_symbols()
+end, { desc = 'Search workspace symbols' })

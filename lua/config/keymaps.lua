@@ -38,3 +38,10 @@ end)
 map('n', '<leader>ni', '<cmd>Neorg index<CR>', { desc = 'Neorg index' })
 map('n', '<leader>nw', '<cmd>Neorg workspace notes<CR>', { desc = 'Neorg workspace' })
 map('n', '<leader>nr', '<cmd>Neorg return<CR>', { desc = 'Neorg return' })
+
+-- Support scaling in neovide
+if vim.g.neovide then
+  vim.keymap.set({ 'n', 'v' }, '<C-+>', ':lua vim.g.neovide_scale_factor = vim.g.neovide_scale_factor + 0.1<CR>')
+  vim.keymap.set({ 'n', 'v' }, '<C-->', ':lua vim.g.neovide_scale_factor = vim.g.neovide_scale_factor - 0.1<CR>')
+  vim.keymap.set({ 'n', 'v' }, '<C-0>', ':lua vim.g.neovide_scale_factor = 1<CR>')
+end

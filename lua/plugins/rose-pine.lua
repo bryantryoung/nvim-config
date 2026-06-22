@@ -1,4 +1,1 @@
-return {
-  'rose-pine/neovim',
-  name = 'rose-pine',
-}
+-- rose-pine colorscheme, no setup needed
