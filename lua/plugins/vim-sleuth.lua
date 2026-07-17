@@ -1,1 +1,1 @@
--- vim-sleuth auto-detects indent settings on load, no setup needed
+-- This plugin automatically adjusts 'shiftwidth' and 'expandtab' heuristically based on the current file

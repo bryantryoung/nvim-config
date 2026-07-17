@@ -22,7 +22,6 @@ vim.pack.add {
   { src = 'https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim' },
   { src = 'https://github.com/j-hui/fidget.nvim' },
   { src = 'https://github.com/echasnovski/mini.nvim' },
-  -- { src = 'https://github.com/nvim-neorg/neorg' },
   { src = 'https://github.com/nvim-lua/plenary.nvim' },
   { src = 'https://github.com/nvim-neorg/tree-sitter-norg' },
   { src = 'https://github.com/MeanderingProgrammer/render-markdown.nvim' },
@@ -33,7 +32,3 @@ vim.pack.add {
   { src = 'https://github.com/folke/tokyonight.nvim' },
   { src = 'https://github.com/folke/which-key.nvim' },
 }
-
-local motion_capture_path = vim.fn.expand '~/development/plugins/motion-capture.nvim'
-
-vim.opt.runtimepath:prepend(motion_capture_path)

@@ -35,9 +35,15 @@ map('n', '<leader>k', function()
   end
 end)
 
-map('n', '<leader>ni', '<cmd>Neorg index<CR>', { desc = 'Neorg index' })
-map('n', '<leader>nw', '<cmd>Neorg workspace notes<CR>', { desc = 'Neorg workspace' })
-map('n', '<leader>nr', '<cmd>Neorg return<CR>', { desc = 'Neorg return' })
+map('n', '<leader>e', '<cmd>Ex<cr>', { desc = 'Explore current dir' })
+
+-- Clear quickfix list
+map('n', '<leader>cq', function()
+  vim.fn.setqflist({}, 'r', { items = {} })
+  vim.cmd.cclose()
+end, {
+  desc = 'Clear quickfix list',
+})
 
 -- Support scaling in neovide
 if vim.g.neovide then
