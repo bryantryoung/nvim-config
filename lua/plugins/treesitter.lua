@@ -1,8 +1,19 @@
 require('nvim-treesitter').setup()
 
 local ensure_installed = {
-  'bash', 'c', 'diff', 'html', 'lua', 'luadoc',
-  'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc',
+  'bash',
+  'c',
+  'diff',
+  'html',
+  'lua',
+  'luadoc',
+  'markdown',
+  'markdown_inline',
+  'python',
+  'query',
+  'typescript',
+  'vim',
+  'vimdoc',
 }
 
 require('nvim-treesitter').install(ensure_installed)

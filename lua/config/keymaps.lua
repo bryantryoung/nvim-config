@@ -1,6 +1,7 @@
 local nvim_set_map = vim.api.nvim_set_keymap
 local map = vim.keymap.set
 
+map({ 'n', 'i', 'v' }, '<C-s>', '<Esc>:w<CR>', { desc = 'Save file' })
 nvim_set_map('i', 'jk', '<Esc>', { noremap = true, silent = true })
 nvim_set_map('i', '<C-n>', '<Esc>', { noremap = true, silent = true })
 

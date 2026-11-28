@@ -1,5 +1,5 @@
 vim.pack.add {
-  { src = 'https://github.com/tpope/vim-sleuth' },
+  -- { src = 'https://github.com/tpope/vim-sleuth' },
   { src = 'https://github.com/hrsh7th/nvim-cmp' },
   { src = 'https://github.com/L3MON4D3/LuaSnip' },
   { src = 'https://github.com/saadparwaiz1/cmp_luasnip' },

@@ -21,5 +21,7 @@ require('conform').setup {
     typescriptreact = { 'prettier' },
     json = { 'prettier' },
     jsonc = { 'prettier' },
+    python = { 'ruff_format' },
+    elm = { 'elm_format' },
   },
 }

@@ -29,4 +29,4 @@ opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 opt.inccommand = 'split'
 opt.cursorline = true
 opt.scrolloff = 10
-opt.shiftwidth = 4
+opt.linebreak = true

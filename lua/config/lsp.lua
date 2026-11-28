@@ -80,4 +80,6 @@ vim.lsp.enable {
   'ts_ls',
   'ocamllsp',
   'clangd',
+  'basedpyright',
+  'elmls',
 }
