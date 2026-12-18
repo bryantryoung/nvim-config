@@ -2,6 +2,7 @@ require('snacks').setup {
   -- explorer = { enabled = true },
   picker = { enabled = true },
   image = { enabled = true },
+  terminal = { enabled = true },
 }
 
 local picker = require 'snacks.picker'
@@ -163,3 +164,73 @@ end, { desc = 'Search symbols' })
 vim.keymap.set('n', '<leader>sS', function()
   picker.lsp_workspace_symbols()
 end, { desc = 'Search workspace symbols' })
+
+-- Terminal
+local terminal = require 'snacks.terminal'
+
+local function term_id(t)
+  local info = vim.b[t.buf].snacks_terminal
+  return info and info.id or 0
+end
+
+vim.keymap.set('n', '<leader>tt', function()
+  terminal.toggle() -- prefix a count (e.g. 2<leader>tt) to toggle terminal #2
+end, { desc = 'Toggle terminal' })
+vim.keymap.set({ 'n', 't' }, '<c-/>', function()
+  terminal.toggle()
+end, { desc = 'Toggle terminal' })
+vim.keymap.set({ 'n', 't' }, '<c-_>', function() -- what <c-/> sends in some terminals
+  terminal.toggle()
+end, { desc = 'which_key_ignore' })
+
+vim.keymap.set('n', '<leader>tN', function()
+  local max = 0
+  for _, t in ipairs(terminal.list()) do
+    max = math.max(max, term_id(t))
+  end
+  terminal.toggle(nil, { count = max + 1 })
+end, { desc = 'New terminal' })
+
+vim.keymap.set('n', '<leader>tl', function()
+  picker.pick {
+    title = 'Terminals',
+    format = 'text',
+    finder = function()
+      local items = {}
+      for _, t in ipairs(terminal.list()) do
+        local title = vim.b[t.buf].term_title or vim.api.nvim_buf_get_name(t.buf)
+        table.insert(items, { text = term_id(t) .. ': ' .. title, buf = t.buf, term = t })
+      end
+      table.sort(items, function(a, b)
+        return a.text < b.text
+      end)
+      return items
+    end,
+    confirm = function(p, item)
+      p:close()
+      if item then
+        item.term:show():focus()
+      end
+    end,
+    actions = {
+      kill_terminal = function(p, item)
+        if item then
+          vim.api.nvim_buf_delete(item.buf, { force = true })
+          p:find()
+        end
+      end,
+    },
+    win = {
+      input = { keys = { ['<c-x>'] = { 'kill_terminal', mode = { 'n', 'i' } } } },
+      list = { keys = { ['dd'] = 'kill_terminal' } },
+    },
+  }
+end, { desc = 'List terminals' })
+
+vim.keymap.set('n', '<leader>tf', function()
+  terminal.toggle(nil, { count = 9, win = { position = 'float' } })
+end, { desc = 'Toggle floating terminal' })
+
+vim.keymap.set('n', '<leader>gg', function()
+  require('snacks').lazygit()
+end, { desc = 'Lazygit' })

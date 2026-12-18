@@ -34,3 +34,12 @@ cmp.setup {
     { name = 'path' },
   },
 }
+
+cmp.register_source('org', require('org.completion.cmp').new())
+cmp.setup.filetype('org', {
+  sources = {
+    { name = 'org' },
+    { name = 'luasnip' },
+    { name = 'path' },
+  },
+})

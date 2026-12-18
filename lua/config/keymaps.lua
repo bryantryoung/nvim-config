@@ -19,6 +19,12 @@ map('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
 map('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
 map('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 
+-- Move between windows from terminal mode (like the normal-mode mappings above)
+map('t', '<C-h>', '<C-\\><C-n><C-w>h', { desc = 'Move focus to the left window' })
+map('t', '<C-l>', '<C-\\><C-n><C-w>l', { desc = 'Move focus to the right window' })
+map('t', '<C-j>', '<C-\\><C-n><C-w>j', { desc = 'Move focus to the lower window' })
+map('t', '<C-k>', '<C-\\><C-n><C-w>k', { desc = 'Move focus to the upper window' })
+
 map('n', '<leader>tn', function()
   vim.cmd.tabnew()
   require('snacks').picker.files()
@@ -28,13 +34,7 @@ map('n', '<leader>tx', '<cmd>tabclose<cr>', { desc = 'Close current tab' })
 
 map('n', '<leader>ts', '<cmd>vsplit<cr>', { desc = 'Vertical split' })
 
--- Search Dash docs
-map('n', '<leader>k', function()
-  local query = vim.fn.input 'Dash: '
-  if query ~= '' then
-    vim.fn.jobstart({ 'open', 'dash://' .. query }, { detach = true })
-  end
-end)
+map('n', '<leader>k', '<cmd>help!<cr>', { desc = 'Help!' })
 
 map('n', '<leader>e', '<cmd>Ex<cr>', { desc = 'Explore current dir' })
 

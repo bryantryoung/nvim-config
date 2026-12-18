@@ -1,5 +1,4 @@
 vim.pack.add {
-  -- { src = 'https://github.com/tpope/vim-sleuth' },
   { src = 'https://github.com/hrsh7th/nvim-cmp' },
   { src = 'https://github.com/L3MON4D3/LuaSnip' },
   { src = 'https://github.com/saadparwaiz1/cmp_luasnip' },
@@ -23,12 +22,13 @@ vim.pack.add {
   { src = 'https://github.com/j-hui/fidget.nvim' },
   { src = 'https://github.com/echasnovski/mini.nvim' },
   { src = 'https://github.com/nvim-lua/plenary.nvim' },
-  { src = 'https://github.com/nvim-neorg/tree-sitter-norg' },
   { src = 'https://github.com/MeanderingProgrammer/render-markdown.nvim' },
   { src = 'https://github.com/nvim-treesitter/nvim-treesitter' },
-  { src = 'https://github.com/rose-pine/neovim' },
   { src = 'https://github.com/folke/snacks.nvim' },
   { src = 'https://github.com/folke/todo-comments.nvim' },
-  { src = 'https://github.com/folke/tokyonight.nvim' },
+  { src = 'https://github.com/gbprod/nord.nvim' },
+  { src = 'https://github.com/NTBBloodbath/doom-one.nvim' },
+  { src = 'https://github.com/axvr/photon.vim', version = '32b42c8a12bf9588259b76f3df6807960e0d7386' },
   { src = 'https://github.com/folke/which-key.nvim' },
+  { src = 'https://github.com/xheisenbugx/org.nvim' },
 }

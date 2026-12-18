@@ -20,6 +20,10 @@
       "rev": "619363c30309d29ffa631e67c8183f2a72caa373",
       "src": "https://github.com/stevearc/conform.nvim"
     },
+    "doom-one.nvim": {
+      "rev": "960d8bf49904001b7cf37fdc34ca18dffb21b024",
+      "src": "https://github.com/NTBBloodbath/doom-one.nvim"
+    },
     "fidget.nvim": {
       "rev": "82404b196e73a00b1727a91903beef5ddc319d22",
       "src": "https://github.com/j-hui/fidget.nvim"
@@ -60,13 +64,9 @@
       "rev": "bf8169f3e518be8de3f88073ace37d91f576cb04",
       "src": "https://github.com/echasnovski/mini.nvim"
     },
-    "neorg": {
-      "rev": "1f14d72aad7165eac307a2a2f6be0fb97a04b3c2",
-      "src": "https://github.com/nvim-neorg/neorg"
-    },
-    "neovim": {
-      "rev": "ff483051a47e27d84bdef47703538df1ed9f4a47",
-      "src": "https://github.com/rose-pine/neovim"
+    "nord.nvim": {
+      "rev": "87394d4fc35c901bbe38326a78d31ab1ead826b6",
+      "src": "https://github.com/gbprod/nord.nvim"
     },
     "nvim-cmp": {
       "rev": "a1d504892f2bc56c2e79b65c6faded2fd21f3eca",
@@ -100,6 +100,15 @@
       "rev": "4916d6592ede8c07973490d9322f187e07dfefac",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
+    "org.nvim": {
+      "rev": "4bd32832fb01a5e32480bf5ec7a463d6316afa7c",
+      "src": "https://github.com/xheisenbugx/org.nvim"
+    },
+    "photon.vim": {
+      "rev": "32b42c8a12bf9588259b76f3df6807960e0d7386",
+      "src": "https://github.com/axvr/photon.vim",
+      "version": "'32b42c8a12bf9588259b76f3df6807960e0d7386'"
+    },
     "plenary.nvim": {
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
@@ -115,14 +124,6 @@
     "todo-comments.nvim": {
       "rev": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
       "src": "https://github.com/folke/todo-comments.nvim"
-    },
-    "tokyonight.nvim": {
-      "rev": "cdc07ac78467a233fd62c493de29a17e0cf2b2b6",
-      "src": "https://github.com/folke/tokyonight.nvim"
-    },
-    "tree-sitter-norg": {
-      "rev": "d7edfaf89198aab652c7a1f0f818196efedaccfb",
-      "src": "https://github.com/nvim-neorg/tree-sitter-norg"
     },
     "vim-sleuth": {
       "rev": "be69bff86754b1aa5adcbb527d7fcd1635a84080",

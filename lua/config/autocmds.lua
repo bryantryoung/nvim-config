@@ -34,3 +34,19 @@ vim.api.nvim_create_autocmd('FileType', {
     })
   end,
 })
+
+-- Close help, quickfix and other read-only popup buffers with `q`
+vim.api.nvim_create_autocmd('FileType', {
+  desc = 'Close read-only popup buffers with q',
+  group = vim.api.nvim_create_augroup('close-with-q', { clear = true }),
+  pattern = { 'help', 'qf', 'man', 'checkhealth', 'lspinfo', 'notify', 'query', 'git' },
+  callback = function(event)
+    vim.bo[event.buf].buflisted = false
+    vim.keymap.set('n', 'q', '<cmd>close<cr>', {
+      buffer = event.buf,
+      silent = true,
+      nowait = true,
+      desc = 'Close window',
+    })
+  end,
+})

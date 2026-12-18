@@ -11,18 +11,21 @@ require 'config.autocmds'
 require 'packages'
 
 require 'plugins.vim-sleuth'
-require 'plugins.tokyo-night'
+require 'plugins.nord'
+require 'plugins.doom-one'
+require 'plugins.photon'
 require 'plugins.mini'
+require 'plugins.sessions'
 require 'plugins.snacks'
 require 'plugins.which-key'
 require 'plugins.treesitter'
+require 'plugins.org'
 require 'plugins.autocomplete'
 require 'plugins.autoformat'
 require 'plugins.gitsigns'
 -- require 'plugins.indent_line'
 require 'plugins.lint'
 require 'plugins.render-markdown'
--- require 'plugins.rose-pine'
 require 'plugins.run-file'
 require 'plugins.todo-comments'
 require 'plugins.mason'
@@ -47,4 +50,4 @@ if vim.g.neovide then
   end)
 end
 
-vim.cmd [[colorscheme tokyonight-night]]
+vim.cmd [[colorscheme doom-one-soft]]
